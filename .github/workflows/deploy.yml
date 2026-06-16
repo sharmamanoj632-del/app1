@@ -1,0 +1,25 @@
+name: Deploy App
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy to Azure VM
+        uses: appleboy/ssh-action@v1.0.0
+        with:
+          host: 98.70.43.177
+          username: azureuser
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          script: |
+            cd /home/azureuser/app1
+            git pull
+            docker stop realapp1 || true
+            docker rm realapp1 || true
+            docker build -t app1-image .
+            docker run -d -p 3001:3000 --name realapp1 app1-image

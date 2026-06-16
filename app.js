@@ -1,7 +1,7 @@
 const http = require("http");
 
 const server = http.createServer((req, res) => {
-    res.write("Hello from REAL APP 1 🚀");
+    res.write("Updated version 🚀");
     res.end();
 });
 
